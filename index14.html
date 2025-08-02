@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Palindrome Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 320px;
+            text-align: center;
+        }
+        input, button {
+            margin: 8px 0;
+            padding: 10px;
+            width: 90%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Palindrome Checker</h2>
+        <input type="text" id="inputText" placeholder="Enter text to check">
+        <button onclick="checkPalindrome()">Check</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkPalindrome() {
+            const text = document.getElementById('inputText').value;
+            const cleaned = text.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const reversed = cleaned.split('').reverse().join('');
+            const result = document.getElementById('result');
+
+            if (text.trim() === '') {
+                result.textContent = "⚠️ Please enter some text.";
+                return;
+            }
+
+            if (cleaned === reversed) {
+                result.textContent = `✅ "${text}" is a palindrome.`;
+            } else {
+                result.textContent = `❌ "${text}" is not a palindrome.`;
+            }
+        }
+    </script>
+</body>
+</html>

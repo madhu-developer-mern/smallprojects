@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Recipe App</title>
+<style>
+  body {
+    font-family: sans-serif;
+    padding: 20px;
+    background: #fdfdfd;
+  }
+  h1 {
+    text-align: center;
+  }
+  #search {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+  }
+  .recipe {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff;
+  }
+  .recipe img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .recipe-details {
+    flex: 1;
+  }
+  .ingredients {
+    font-size: 0.9em;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<h1>Recipe App</h1>
+<input type="text" id="search" placeholder="Search recipes by name...">
+
+<div id="recipes"></div>
+
+<script>
+const recipes = [
+  {
+    title: "Spaghetti Carbonara",
+    image: "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+    ingredients: ["Spaghetti", "Eggs", "Pancetta", "Parmesan", "Black Pepper"],
+    instructions: "Cook spaghetti. In a bowl, beat eggs and mix with cheese. Cook pancetta until crisp. Combine everything and season."
+  },
+  {
+    title: "Chicken Curry",
+    image: "https://www.themealdb.com/images/media/meals/1520084413.jpg",
+    ingredients: ["Chicken", "Onion", "Tomato", "Garlic", "Curry Powder"],
+    instructions: "Cook onions and garlic, add chicken, cook until browned. Add tomatoes and curry powder, simmer until cooked."
+  },
+  {
+    title: "Greek Salad",
+    image: "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+    ingredients: ["Tomatoes", "Cucumber", "Feta", "Olives", "Olive Oil"],
+    instructions: "Chop vegetables, crumble feta, add olives, drizzle with olive oil, and toss gently."
+  }
+];
+
+const recipesContainer = document.getElementById('recipes');
+const searchInput = document.getElementById('search');
+
+function displayRecipes(filter = "") {
+  recipesContainer.innerHTML = "";
+  const filteredRecipes = recipes.filter(recipe =>
+    recipe.title.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  if (filteredRecipes.length === 0) {
+    recipesContainer.innerHTML = "<p>No recipes found.</p>";
+    return;
+  }
+
+  filteredRecipes.forEach(recipe => {
+    const recipeEl = document.createElement("div");
+    recipeEl.className = "recipe";
+
+    recipeEl.innerHTML = `
+      <img src="${recipe.image}" alt="${recipe.title}">
+      <div class="recipe-details">
+        <h3>${recipe.title}</h3>
+        <p class="ingredients"><strong>Ingredients:</strong> ${recipe.ingredients.join(", ")}</p>
+        <p>${recipe.instructions}</p>
+      </div>
+    `;
+    recipesContainer.appendChild(recipeEl);
+  });
+}
+
+searchInput.addEventListener("input", (e) => {
+  displayRecipes(e.target.value);
+});
+
+displayRecipes();
+</script>
+
+</body>
+</html>

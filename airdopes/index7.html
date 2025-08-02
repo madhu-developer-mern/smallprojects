@@ -1,0 +1,129 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .quiz-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .question {
+      font-size: 1.2em;
+    }
+    .options {
+      margin-top: 10px;
+    }
+    .options button {
+      display: block;
+      margin: 5px 0;
+      padding: 10px;
+      width: 100%;
+    }
+    #next-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz App</h1>
+    <div id="question" class="question"></div>
+    <div id="options" class="options"></div>
+    <button id="next-btn">Next</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is the capital of France?",
+        options: ["Berlin", "London", "Paris", "Madrid"],
+        answer: "Paris"
+      },
+      {
+        question: "Which language runs in a web browser?",
+        options: ["Java", "C", "Python", "JavaScript"],
+        answer: "JavaScript"
+      },
+      {
+        question: "What does CSS stand for?",
+        options: [
+          "Central Style Sheets",
+          "Cascading Style Sheets",
+          "Cascading Simple Sheets",
+          "Cars SUVs Sailboats"
+        ],
+        answer: "Cascading Style Sheets"
+      },
+      {
+        question: "Which HTML tag is used to create a hyperlink?",
+        options: ["<a>", "<link>", "<href>", "<hyper>"],
+        answer: "<a>"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const resultEl = document.getElementById("result");
+
+    function loadQuestion() {
+      const currentQuiz = quizData[currentQuestion];
+      questionEl.textContent = currentQuiz.question;
+      optionsEl.innerHTML = "";
+
+      currentQuiz.options.forEach(option => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.addEventListener("click", selectAnswer);
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function selectAnswer(e) {
+      const selectedOption = e.target.textContent;
+      const correct = quizData[currentQuestion].answer;
+
+      if (selectedOption === correct) {
+        score++;
+      }
+
+      Array.from(optionsEl.children).forEach(button => {
+        button.disabled = true;
+        if (button.textContent === correct) {
+          button.style.backgroundColor = "lightgreen";
+        } else if (button.textContent === selectedOption) {
+          button.style.backgroundColor = "lightcoral";
+        }
+      });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      questionEl.style.display = "none";
+      optionsEl.style.display = "none";
+      nextBtn.style.display = "none";
+      resultEl.innerHTML = `<h2>Your Score: ${score} / ${quizData.length}</h2>`;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html> -->
