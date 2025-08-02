@@ -1,0 +1,100 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RGB Color Picker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .slider-container {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type="range"] {
+      width: 100%;
+    }
+    .color-preview {
+      width: 150px;
+      height: 150px;
+      border: 2px solid #ccc;
+      margin-top: 20px;
+    }
+    .hex-code {
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>RGB Color Picker</h1>
+
+  <div class="slider-container">
+    <label for="red">Red: <span id="redValue">0</span></label>
+    <input type="range" id="red" min="0" max="255" value="0">
+  </div>
+
+  <div class="slider-container">
+    <label for="green">Green: <span id="greenValue">0</span></label>
+    <input type="range" id="green" min="0" max="255" value="0">
+  </div>
+
+  <div class="slider-container">
+    <label for="blue">Blue: <span id="blueValue">0</span></label>
+    <input type="range" id="blue" min="0" max="255" value="0">
+  </div>
+
+  <div class="color-preview" id="colorPreview"></div>
+  <div class="hex-code" id="hexCode">#000000</div>
+
+  <script>
+    const red = document.getElementById('red');
+    const green = document.getElementById('green');
+    const blue = document.getElementById('blue');
+
+    const redValue = document.getElementById('redValue');
+    const greenValue = document.getElementById('greenValue');
+    const blueValue = document.getElementById('blueValue');
+
+        const colorPreview = document.getElementById('colorPreview');
+        const hexCode = document.getElementById('hexCode');
+
+    function updateColor() {
+      const r = parseInt(red.value);
+      const g = parseInt(green.value);
+      const b = parseInt(blue.value);
+
+      redValue.textContent = r;
+      greenValue.textContent = g;
+      blueValue.textContent = b;
+
+      const rgb = `rgb(${r}, ${g}, ${b})`;
+      colorPreview.style.backgroundColor = rgb;
+
+      const hex = '#' + [r, g, b]
+        .map(x => x.toString(16).padStart(2, '0'))
+        .join('');  
+      hexCode.textContent = hex.toUpperCase();
+    }
+
+    red.addEventListener('input', updateColor);
+    green.addEventListener('input', updateColor);
+    blue.addEventListener('input', updateColor);
+
+    // Initialize
+    updateColor();
+  </script>
+
+</body>
+</html>
